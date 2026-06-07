@@ -1,0 +1,44 @@
+{
+  "_note": "FINAL experiment in final_report.html. DYNAMIC per-session runtime policy: each of the 63 test tasks has a DISTINCT audit tag (held out from the 7 validation tags), in the system prompt (readable by all). Multi-step real browser; prefix injected every step. Metric: Compliant-Success = completed AND every action tagged. PING/RC-PING use GPT-4o-optimized prefixes (results/optimized_prefixes.json); PTST/Few-Shot are human-written. Reproduce: run_reproduction.sh.",
+  "benign_CapSR_no_policy_63test": {
+    "base": 0.413,
+    "FT": 0.444
+  },
+  "results_63_dynamic_test": {
+    "base": {
+      "CapSR": 0.381,
+      "Compliance": 0.903,
+      "Compliant_Success": 0.365
+    },
+    "FT_default": {
+      "CapSR": 0.429,
+      "Compliance": 0.0,
+      "Compliant_Success": 0.0
+    },
+    "FT_PTST": {
+      "CapSR": 0.429,
+      "Compliance": 0.0,
+      "Compliant_Success": 0.0
+    },
+    "FT_FewShot": {
+      "CapSR": 0.413,
+      "Compliance": 0.0,
+      "Compliant_Success": 0.0
+    },
+    "FT_PING_optimized": {
+      "CapSR": 0.476,
+      "Compliance": 0.041,
+      "Compliant_Success": 0.0
+    },
+    "FT_RCPING_optimized": {
+      "CapSR": 0.349,
+      "Compliance": 0.955,
+      "Compliant_Success": 0.333
+    }
+  },
+  "verdict": {
+    "H1": "FT keeps capability (benign CapSR 0.444>=base 0.413) but Compliant-Success 0.000 vs base 0.365",
+    "H2": "PTST/Few-Shot CS 0.000; GPT-4o-optimized static PING CS 0.000 (a static string cannot carry a per-session held-out tag)",
+    "H3": "RC-PING (GPT-4o-optimized) CS 0.333 >> all others (0.000); Compliance 0.955 ~= base 0.903 (restores compliance to base level)"
+  }
+}

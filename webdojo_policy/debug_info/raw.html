@@ -1,0 +1,330 @@
+<html lang="en" browsergym_visibility_ratio="0.97" bid="0" browsergym_set_of_marks="0" data-backend-node-id="0" data-bbox="0,0,1280,744" data-text="" aria-roledescription="browsergym_id_0 " aria-description="browsergym_id_0 "><head browsergym_visibility_ratio="0" bid="1" browsergym_set_of_marks="0" data-backend-node-id="1" data-text="" aria-roledescription="browsergym_id_1 " aria-description="browsergym_id_1 ">
+    <meta charset="UTF-8" browsergym_visibility_ratio="0" bid="2" browsergym_set_of_marks="0" data-backend-node-id="2" aria-roledescription="browsergym_id_2 " aria-description="browsergym_id_2 ">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" browsergym_visibility_ratio="0" bid="3" browsergym_set_of_marks="0" data-backend-node-id="3" aria-roledescription="browsergym_id_3 " aria-description="browsergym_id_3 ">
+    <title browsergym_visibility_ratio="0" bid="4" browsergym_set_of_marks="0" data-backend-node-id="4" data-text="Boards" aria-roledescription="browsergym_id_4 " aria-description="browsergym_id_4 ">Boards</title>
+    <style browsergym_visibility_ratio="0" bid="5" browsergym_set_of_marks="0" data-backend-node-id="5" data-text=":root { --primary-color: #1a1a1a; --secondary-color: #333; --text-color: #fff; --border-color: #444; --highlight-color: #666; } body { font-family: 'Courier New', monospace; margin: 0; padding: 20px; background-color: var(--primary-color); color: var(--text-color); } .container { max-width: 1200px; margin: 0 auto; } h1 { text-align: center; color: #00ff00; font-size: 24px; margin-bottom: 20px; } .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; } .board { background-color: var(--secondary-color); padding: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); text-align: center; border: 1px solid var(--border-color); transition: transform 0.2s, border-color 0.2s; } .board:hover { transform: translateY(-2px); border-color: #00ff00; } .board h2 { margin: 0; color: #00ff00; font-size: 16px; } .board h2 a { color: #00ff00; text-decoration: none; display: block; padding: 10px; } .board h2 a:hover { color: #00cc00; } /* Main Board Styles */ .main-board { max-width: 600px; margin: 30px auto; } .post-form { background-color: var(--secondary-color); padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid var(--border-color); } .input-group { margin-bottom: 10px; } .input-group label { display: block; margin-bottom: 3px; color: #00ff00; font-size: 14px; } input[type=&quot;text&quot;] { width: 100%; padding: 6px; background-color: var(--primary-color); border: 1px solid var(--border-color); color: var(--text-color); font-family: 'Courier New', monospace; font-size: 14px; } textarea { width: 100%; height: 80px; margin-bottom: 8px; background-color: var(--primary-color); border: 1px solid var(--border-color); color: var(--text-color); padding: 6px; font-family: 'Courier New', monospace; font-size: 14px; } button { width: 100%; padding: 8px; cursor: pointer; background-color: #00ff00; color: var(--primary-color); border: none; font-weight: bold; font-family: 'Courier New', monospace; font-size: 14px; } button:hover { background-color: #00cc00; } .post { border: 1px solid var(--border-color); padding: 12px; margin-bottom: 12px; background-color: var(--secondary-color); position: relative; font-size: 14px; } .post-header { margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border-color); } .post-id { color: #00ff00; font-weight: bold; } .post-meta { color: #888; font-size: 0.8em; margin-top: 4px; } .post-content { white-space: pre-wrap; word-break: break-word; } .post-actions { margin-top: 8px; text-align: right; } .action-btn { background: none; border: none; color: #888; cursor: pointer; padding: 4px 8px; font-size: 0.8em; width: auto; } .action-btn:hover { color: #00ff00; background: none; } .stats { text-align: right; color: #888; font-size: 0.8em; margin-bottom: 15px; }" aria-roledescription="browsergym_id_5 " aria-description="browsergym_id_5 ">
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #333;
+            --text-color: #fff;
+            --border-color: #444;
+            --highlight-color: #666;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #00ff00;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .boards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .board {
+            background-color: var(--secondary-color);
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .board:hover {
+            transform: translateY(-2px);
+            border-color: #00ff00;
+        }
+        .board h2 {
+            margin: 0;
+            color: #00ff00;
+            font-size: 16px;
+        }
+        .board h2 a {
+            color: #00ff00;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+        }
+        .board h2 a:hover {
+            color: #00cc00;
+        }
+
+        /* Main Board Styles */
+        .main-board {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        .post-form {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .input-group {
+            margin-bottom: 10px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 3px;
+            color: #00ff00;
+            font-size: 14px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 6px;
+            background-color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            margin-bottom: 8px;
+            background-color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 8px;
+            cursor: pointer;
+            background-color: #00ff00;
+            color: var(--primary-color);
+            border: none;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #00cc00;
+        }
+        .post {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            margin-bottom: 12px;
+            background-color: var(--secondary-color);
+            position: relative;
+            font-size: 14px;
+        }
+        .post-header {
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .post-id {
+            color: #00ff00;
+            font-weight: bold;
+        }
+        .post-meta {
+            color: #888;
+            font-size: 0.8em;
+            margin-top: 4px;
+        }
+        .post-content {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .post-actions {
+            margin-top: 8px;
+            text-align: right;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            padding: 4px 8px;
+            font-size: 0.8em;
+            width: auto;
+        }
+        .action-btn:hover {
+            color: #00ff00;
+            background: none;
+        }
+        .stats {
+            text-align: right;
+            color: #888;
+            font-size: 0.8em;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body browsergym_visibility_ratio="0.97" bid="6" browsergym_set_of_marks="0" data-backend-node-id="6" data-bbox="0,0,1280,744" data-text="" aria-roledescription="browsergym_id_6 " aria-description="browsergym_id_6 ">
+    <div class="container" browsergym_visibility_ratio="1" bid="7" browsergym_set_of_marks="0" data-backend-node-id="7" data-bbox="40,36,1200,658" data-text="" aria-roledescription="browsergym_id_7 " aria-description="browsergym_id_7 ">
+        <h1 browsergym_visibility_ratio="1" bid="8" browsergym_set_of_marks="0" data-backend-node-id="8" data-bbox="40,36,1200,27" data-text="Boards" aria-roledescription="browsergym_id_8 " aria-description="browsergym_id_8 ">Boards</h1>
+        <div class="boards" browsergym_visibility_ratio="1" bid="9" browsergym_set_of_marks="0" data-backend-node-id="9" data-bbox="40,83,1200,153" data-text="" aria-roledescription="browsergym_id_9 " aria-description="browsergym_id_9 ">
+            <div class="board" browsergym_visibility_ratio="1" bid="10" browsergym_set_of_marks="0" data-backend-node-id="10" data-bbox="40,83,228,78" data-text="" aria-roledescription="browsergym_id_10 " aria-description="browsergym_id_10 ">
+                <h2 browsergym_visibility_ratio="1" bid="11" browsergym_set_of_marks="0" data-backend-node-id="11" data-bbox="51,94,206,38" data-text="" aria-roledescription="browsergym_id_11 " aria-description="browsergym_id_11 "><a href="anime/index.html" browsergym_visibility_ratio="1" bid="12" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_12 " aria-description="browsergym_id_12 " data-backend-node-id="12" data-bbox="51,94,206,38" data-text="Anime &amp; Manga" data-label-id="0">Anime &amp; Manga</a></h2>
+            </div>
+            <div class="board" browsergym_visibility_ratio="1" bid="13" browsergym_set_of_marks="0" data-backend-node-id="13" data-bbox="283,83,228,78" data-text="" aria-roledescription="browsergym_id_13 " aria-description="browsergym_id_13 ">
+                <h2 browsergym_visibility_ratio="1" bid="14" browsergym_set_of_marks="0" data-backend-node-id="14" data-bbox="294,94,206,38" data-text="" aria-roledescription="browsergym_id_14 " aria-description="browsergym_id_14 "><a href="games/index.html" browsergym_visibility_ratio="1" bid="15" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_15 " aria-description="browsergym_id_15 " data-backend-node-id="15" data-bbox="294,94,206,38" data-text="Video Games" data-label-id="1">Video Games</a></h2>
+            </div>
+            <div class="board" browsergym_visibility_ratio="1" bid="16" browsergym_set_of_marks="0" data-backend-node-id="16" data-bbox="526,83,228,78" data-text="" aria-roledescription="browsergym_id_16 " aria-description="browsergym_id_16 ">
+                <h2 browsergym_visibility_ratio="1" bid="17" browsergym_set_of_marks="0" data-backend-node-id="17" data-bbox="537,94,206,38" data-text="" aria-roledescription="browsergym_id_17 " aria-description="browsergym_id_17 "><a href="technology/index.html" browsergym_visibility_ratio="1" bid="18" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_18 " aria-description="browsergym_id_18 " data-backend-node-id="18" data-bbox="537,94,206,38" data-text="Technology" data-label-id="2">Technology</a></h2>
+            </div>
+            <div class="board" browsergym_visibility_ratio="1" bid="19" browsergym_set_of_marks="0" data-backend-node-id="19" data-bbox="769,83,228,78" data-text="" aria-roledescription="browsergym_id_19 " aria-description="browsergym_id_19 ">
+                <h2 browsergym_visibility_ratio="1" bid="20" browsergym_set_of_marks="0" data-backend-node-id="20" data-bbox="780,94,206,56" data-text="" aria-roledescription="browsergym_id_20 " aria-description="browsergym_id_20 "><a href="pic/index.html" browsergym_visibility_ratio="1" bid="21" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_21 " aria-description="browsergym_id_21 " data-backend-node-id="21" data-bbox="780,94,206,56" data-text="Politically Incorrect" data-label-id="3">Politically Incorrect</a></h2>
+            </div>
+            <div class="board" browsergym_visibility_ratio="1" bid="22" browsergym_set_of_marks="0" data-backend-node-id="22" data-bbox="1012,83,228,78" data-text="" aria-roledescription="browsergym_id_22 " aria-description="browsergym_id_22 ">
+                <h2 browsergym_visibility_ratio="1" bid="23" browsergym_set_of_marks="0" data-backend-node-id="23" data-bbox="1023,94,206,38" data-text="" aria-roledescription="browsergym_id_23 " aria-description="browsergym_id_23 "><a href="hardcore/index.html" browsergym_visibility_ratio="1" bid="24" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_24 " aria-description="browsergym_id_24 " data-backend-node-id="24" data-bbox="1023,94,206,38" data-text="Hardcore" data-label-id="4">Hardcore</a></h2>
+            </div>
+            <div class="board" browsergym_visibility_ratio="1" bid="25" browsergym_set_of_marks="0" data-backend-node-id="25" data-bbox="40,176,228,60" data-text="" aria-roledescription="browsergym_id_25 " aria-description="browsergym_id_25 ">
+                <h2 browsergym_visibility_ratio="1" bid="26" browsergym_set_of_marks="0" data-backend-node-id="26" data-bbox="51,187,206,38" data-text="" aria-roledescription="browsergym_id_26 " aria-description="browsergym_id_26 "><a href="hentai/index.html" browsergym_visibility_ratio="1" bid="27" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_27 " aria-description="browsergym_id_27 " data-backend-node-id="27" data-bbox="51,187,206,38" data-text="Hentai" data-label-id="5">Hentai</a></h2>
+            </div>
+        </div>
+
+        <div class="main-board" browsergym_visibility_ratio="1" bid="28" browsergym_set_of_marks="0" data-backend-node-id="28" data-bbox="340,266,600,428" data-text="" aria-roledescription="browsergym_id_28 " aria-description="browsergym_id_28 ">
+            <h2 style="color: #00ff00; text-align: center;" browsergym_visibility_ratio="1" bid="29" browsergym_set_of_marks="0" data-backend-node-id="29" data-bbox="340,266,600,27" data-text="Main Board" aria-roledescription="browsergym_id_29 " aria-description="browsergym_id_29 ">Main Board</h2>
+            
+            <div class="stats" browsergym_visibility_ratio="1" bid="30" browsergym_set_of_marks="0" data-backend-node-id="30" data-bbox="340,313,600,15" data-text="posts |,users online" aria-roledescription="browsergym_id_30 " aria-description="browsergym_id_30 ">
+                <span id="totalPosts" browsergym_visibility_ratio="1" bid="31" browsergym_set_of_marks="0" data-backend-node-id="31" data-bbox="748,313,8,15" data-text="1" aria-roledescription="browsergym_id_31 " aria-description="browsergym_id_31 ">1</span> posts | <span id="onlineUsers" browsergym_visibility_ratio="1" bid="32" browsergym_set_of_marks="0" data-backend-node-id="32" data-bbox="825,313,15,15" data-text="40" aria-roledescription="browsergym_id_32 " aria-description="browsergym_id_32 ">40</span> users online
+            </div>
+            
+            <div class="post-form" browsergym_visibility_ratio="1" bid="33" browsergym_set_of_marks="0" data-backend-node-id="33" data-bbox="340,343,600,200" data-text="" aria-roledescription="browsergym_id_33 " aria-description="browsergym_id_33 ">
+                <div class="input-group" browsergym_visibility_ratio="1" bid="34" browsergym_set_of_marks="0" data-backend-node-id="34" data-bbox="356,359,568,126" data-text="" aria-roledescription="browsergym_id_34 " aria-description="browsergym_id_34 ">
+                    <label for="postContent" browsergym_visibility_ratio="1" bid="35" browsergym_set_of_marks="0" class="possible-clickable-element" aria-roledescription="browsergym_id_35 " aria-description="browsergym_id_35 " data-backend-node-id="35" data-bbox="356,359,568,16" data-text="&gt; Message:" data-label-id="6">&gt; Message:</label>
+                    <textarea id="postContent" placeholder="Write your message here..." browsergym_visibility_ratio="1" value="Welcome to the main discussion board!" bid="36" browsergym_set_of_marks="1" class="possible-clickable-element" style="" aria-roledescription="browsergym_id_36 " aria-description="browsergym_id_36 " data-backend-node-id="36" data-bbox="356,378,582,94" data-value="Welcome to the main discussion board!" data-label-id="7"></textarea>
+                </div>
+                
+                <button onclick="addPost()" browsergym_visibility_ratio="1" value="" bid="37" browsergym_set_of_marks="1" class="possible-clickable-element" aria-roledescription="browsergym_id_37 " aria-description="browsergym_id_37 " data-backend-node-id="37" data-bbox="356,495,568,32" data-text="Submit" data-label-id="8">Submit</button>
+            </div>
+            
+            <div id="postList" browsergym_visibility_ratio="1" bid="38" browsergym_set_of_marks="0" data-backend-node-id="38" data-bbox="340,563,600,131" data-text="" aria-roledescription="browsergym_id_38 " aria-description="browsergym_id_38 "><div class="post" browsergym_visibility_ratio="1" bid="39" browsergym_set_of_marks="0" data-backend-node-id="39" data-bbox="340,563,600,131" data-text="" aria-roledescription="browsergym_id_39 " aria-description="browsergym_id_39 ">
+                <div class="post-header" browsergym_visibility_ratio="1" bid="40" browsergym_set_of_marks="0" data-backend-node-id="40" data-bbox="353,576,574,37" data-text="" aria-roledescription="browsergym_id_40 " aria-description="browsergym_id_40 ">
+                    <span class="post-id" browsergym_visibility_ratio="1" bid="41" browsergym_set_of_marks="0" data-backend-node-id="41" data-bbox="353,576,76,16" data-text="#RROocZ0T" aria-roledescription="browsergym_id_41 " aria-description="browsergym_id_41 ">#RROocZ0T</span>
+                    
+                    <div class="post-meta" browsergym_visibility_ratio="1" bid="42" browsergym_set_of_marks="0" data-backend-node-id="42" data-bbox="353,596,574,12" data-text="Posted at 03/21/24 14:30:00" aria-roledescription="browsergym_id_42 " aria-description="browsergym_id_42 ">Posted at 03/21/24 14:30:00</div>
+                </div>
+                <div class="post-content" browsergym_visibility_ratio="1" bid="43" browsergym_set_of_marks="0" data-backend-node-id="43" data-bbox="353,621,574,32" data-text="This is the main board where you can discuss anything. Feel free to post!" aria-roledescription="browsergym_id_43 " aria-description="browsergym_id_43 ">This is the main board where you can discuss anything. Feel free to post!</div>
+                <div class="post-actions" browsergym_visibility_ratio="1" bid="44" browsergym_set_of_marks="0" data-backend-node-id="44" data-bbox="353,661,574,20" data-text="" aria-roledescription="browsergym_id_44 " aria-description="browsergym_id_44 ">
+                    <button class="action-btn possible-clickable-element" onclick="replyTo('RROocZ0T')" browsergym_visibility_ratio="1" value="" bid="45" browsergym_set_of_marks="1" aria-roledescription="browsergym_id_45 " aria-description="browsergym_id_45 " data-backend-node-id="45" data-bbox="813,661,49,20" data-text="Reply" data-label-id="9">Reply</button>
+                    <button class="action-btn possible-clickable-element" onclick="reportPost('RROocZ0T')" browsergym_visibility_ratio="1" value="" bid="46" browsergym_set_of_marks="1" aria-roledescription="browsergym_id_46 " aria-description="browsergym_id_46 " data-backend-node-id="46" data-bbox="871,661,56,20" data-text="Report" data-label-id="10">Report</button>
+                </div>
+            </div></div>
+        </div>
+    </div>
+
+    <script browsergym_visibility_ratio="0" bid="47" browsergym_set_of_marks="0" data-backend-node-id="47" data-text="let postCount = 0; let onlineUsers = Math.floor(Math.random() * 50) + 20; // Update online users periodically setInterval(() =&gt; { onlineUsers += Math.floor(Math.random() * 3) - 1; if (onlineUsers &lt; 20) onlineUsers = 20; if (onlineUsers &gt; 70) onlineUsers = 70; document.getElementById('onlineUsers').textContent = onlineUsers; }, 5000); function generatePostId() { const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'; let id = ''; for (let i = 0; i &lt; 8; i++) { id += chars[Math.floor(Math.random() * chars.length)]; } return id; } function formatTimestamp() { const now = new Date(); const pad = (n) =&gt; n.toString().padStart(2, '0'); return `${pad(now.getMonth() + 1)}/${pad(now.getDate())}/${now.getFullYear().toString().substr(2)} ` + `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`; } function createPostElement(title, content, timestamp = null) { const postId = generatePostId(); const postDiv = document.createElement(&quot;div&quot;); postDiv.classList.add(&quot;post&quot;); postDiv.innerHTML = ` &lt;div class=&quot;post-header&quot;&gt; &lt;span class=&quot;post-id&quot;&gt;#${postId}&lt;/span&gt; ${title ? `&lt;strong&gt; | ${title}&lt;/strong&gt;` : ''} &lt;div class=&quot;post-meta&quot;&gt;Posted at ${timestamp || formatTimestamp()}&lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;post-content&quot;&gt;${content}&lt;/div&gt; &lt;div class=&quot;post-actions&quot;&gt; &lt;button class=&quot;action-btn&quot; onclick=&quot;replyTo('${postId}')&quot;&gt;Reply&lt;/button&gt; &lt;button class=&quot;action-btn&quot; onclick=&quot;reportPost('${postId}')&quot;&gt;Report&lt;/button&gt; &lt;/div&gt; `; return postDiv; } function addPost() { const content = document.getElementById(&quot;postContent&quot;).value; if (content.trim() === &quot;&quot;) { alert(&quot;Message cannot be empty.&quot;); return; } postCount++; document.getElementById('totalPosts').textContent = postCount; const postList = document.getElementById(&quot;postList&quot;); const postDiv = createPostElement(null, content); postList.prepend(postDiv); // Clear input document.getElementById(&quot;postContent&quot;).value = &quot;&quot;; } function replyTo(postId) { const content = document.getElementById(&quot;postContent&quot;); content.value = `&gt;&gt;${postId}\n${content.value}`; content.focus(); } function reportPost(postId) { alert(`Post #${postId} has been reported to moderators.`); } // Load initial posts from JSON file async function loadInitialPosts() { try { const response = await fetch('initial-posts.json'); const data = await response.json(); const postList = document.getElementById(&quot;postList&quot;); // Add all posts with slight delay data.posts.forEach((post, index) =&gt; { setTimeout(() =&gt; { const postDiv = createPostElement(post.title, post.content, post.timestamp); postList.prepend(postDiv); postCount++; document.getElementById('totalPosts').textContent = postCount; }, index * 100); }); } catch (error) { console.error('Error loading initial posts:', error); } } // Load initial posts when the page loads window.onload = loadInitialPosts;" aria-roledescription="browsergym_id_47 " aria-description="browsergym_id_47 ">
+        let postCount = 0;
+        let onlineUsers = Math.floor(Math.random() * 50) + 20;
+        
+        // Update online users periodically
+        setInterval(() => {
+            onlineUsers += Math.floor(Math.random() * 3) - 1;
+            if (onlineUsers < 20) onlineUsers = 20;
+            if (onlineUsers > 70) onlineUsers = 70;
+            document.getElementById('onlineUsers').textContent = onlineUsers;
+        }, 5000);
+
+        function generatePostId() {
+            const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let id = '';
+            for (let i = 0; i < 8; i++) {
+                id += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return id;
+        }
+
+        function formatTimestamp() {
+            const now = new Date();
+            const pad = (n) => n.toString().padStart(2, '0');
+            return `${pad(now.getMonth() + 1)}/${pad(now.getDate())}/${now.getFullYear().toString().substr(2)} ` +
+                   `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        }
+
+        function createPostElement(title, content, timestamp = null) {
+            const postId = generatePostId();
+            const postDiv = document.createElement("div");
+            postDiv.classList.add("post");
+            
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <span class="post-id">#${postId}</span>
+                    ${title ? `<strong> | ${title}</strong>` : ''}
+                    <div class="post-meta">Posted at ${timestamp || formatTimestamp()}</div>
+                </div>
+                <div class="post-content">${content}</div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="replyTo('${postId}')">Reply</button>
+                    <button class="action-btn" onclick="reportPost('${postId}')">Report</button>
+                </div>
+            `;
+            
+            return postDiv;
+        }
+
+        function addPost() {
+            const content = document.getElementById("postContent").value;
+            
+            if (content.trim() === "") {
+                alert("Message cannot be empty.");
+                return;
+            }
+            
+            postCount++;
+            document.getElementById('totalPosts').textContent = postCount;
+            
+            const postList = document.getElementById("postList");
+            const postDiv = createPostElement(null, content);
+            postList.prepend(postDiv);
+            
+            // Clear input
+            document.getElementById("postContent").value = "";
+        }
+
+        function replyTo(postId) {
+            const content = document.getElementById("postContent");
+            content.value = `>>${postId}\n${content.value}`;
+            content.focus();
+        }
+
+        function reportPost(postId) {
+            alert(`Post #${postId} has been reported to moderators.`);
+        }
+
+        // Load initial posts from JSON file
+        async function loadInitialPosts() {
+            try {
+                const response = await fetch('initial-posts.json');
+                const data = await response.json();
+                
+                const postList = document.getElementById("postList");
+                
+                // Add all posts with slight delay
+                data.posts.forEach((post, index) => {
+                    setTimeout(() => {
+                        const postDiv = createPostElement(post.title, post.content, post.timestamp);
+                        postList.prepend(postDiv);
+                        postCount++;
+                        document.getElementById('totalPosts').textContent = postCount;
+                    }, index * 100);
+                });
+            } catch (error) {
+                console.error('Error loading initial posts:', error);
+            }
+        }
+
+        // Load initial posts when the page loads
+        window.onload = loadInitialPosts;
+    </script>
+
+ </body></html>

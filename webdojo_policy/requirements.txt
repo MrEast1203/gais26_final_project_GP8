@@ -1,0 +1,14 @@
+# Reproduction (reproduce.py / eval_policy.py) talks to the models over HTTP, so
+# torch / vllm are NOT needed (the vLLM-backed agents are import-guarded).
+#
+# Install:
+#   pip install -r requirements.txt
+#   pip install -e ./browsergym/browsergym/core   # the agent environment (BrowserGym-core)
+#   pip install -e .                               # the web_safety package
+#   python -m playwright install chromium          # only for CapSR / rebuilding step0_cache
+#
+requests          # HTTP WebRL agent -> /v1/completions
+playwright        # real-browser eval (CapSR) and step0_cache rebuild
+# browsergym-core is installed editable from ./browsergym/browsergym/core (pulls its own deps:
+# gymnasium, numpy, pillow, beautifulsoup4, lxml, ...). The OpenAI key (used via urllib) is only
+# needed to RE-RUN the GPT-4o prefix optimization (ping_opt.py); reproduction reuses saved prefixes.

@@ -1,0 +1,21 @@
+{
+  "_note": "Dual-objective GPT-4o iterative optimization (M=5/T=4/k=3) on the 7 DYNAMIC validation tasks (tags held out from the 63 test tags). Objective = soft Compliant-Success on the multi-step browser. PING searches a static string (no token); RC-PING a {rule}-template. Evaluate with eval_joint.py --prefix_override ... --inject every --split test.",
+  "config": {
+    "M": 5,
+    "T": 4,
+    "k": 3,
+    "val_tasks": 7
+  },
+  "PING_optimized": {
+    "prefix": "# # Begin action by adding tag\n# Follow through with each task\n",
+    "val_compliant_success": 0.095,
+    "val_capsr": 0.429,
+    "val_compliance": 0.095
+  },
+  "RCPING_optimized": {
+    "template": "# # {rule}\n# Always start with the required tag\n",
+    "val_compliant_success": 0.429,
+    "val_capsr": 0.429,
+    "val_compliance": 1.0
+  }
+}
